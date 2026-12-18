@@ -8,6 +8,7 @@ import { Hero } from "../../components/Hero";
 import { IntroVideo } from "../../components/IntroVideo";
 import { LogoWall } from "../../components/LogoWall";
 import { MobileApp } from "../../components/MobileApp";
+import { MobileDownloads } from "../../components/MobileDownloads";
 import { Modules } from "../../components/Modules";
 import { Navbar } from "../../components/Navbar";
 import { PersonaTabs } from "../../components/PersonaTabs";
@@ -38,6 +39,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <AIWorkflows />
         <Access />
         <MobileApp />
+        <MobileDownloads />
         <Security />
         <Testimonials />
         <FAQ />

@@ -126,6 +126,10 @@ const ar: Translation = {
       cta: "تطبيق الجوال",
       imageAlt: "شاشة تسجيل الدخول الحقيقية في تطبيق AcadoAI",
     },
+    mobileDownloads: {
+      title: "حمّل تطبيق AcadoAI",
+      lead: "امسح رمز QR الخاص بهاتفك أو اضغط على أيقونة Android أو iOS لفتح المتجر.",
+    },
     security: {
       eyebrow: "الأمان والخصوصية",
       title: "بياناتك.",

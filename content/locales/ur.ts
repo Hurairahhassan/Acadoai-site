@@ -126,6 +126,10 @@ const ur: Translation = {
       cta: "موبائل ایپ",
       imageAlt: "AcadoAI موبائل ایپ کی اصل لاگ اِن اسکرین",
     },
+    mobileDownloads: {
+      title: "AcadoAI ایپ ڈاؤن لوڈ کریں",
+      lead: "اپنے فون کا QR کوڈ اسکین کریں یا اسٹور کھولنے کے لیے Android یا iOS کے آئیکن پر ٹیپ کریں۔",
+    },
     security: {
       eyebrow: "سیکیورٹی اور پرائیویسی",
       title: "آپ کا ڈیٹا۔",

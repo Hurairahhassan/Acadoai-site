@@ -55,27 +55,42 @@ export const DemoButton = (props: { variant?: keyof typeof btn; className?: stri
   </ButtonLink>
 );
 
-const stores = [
-  {
+export const stores = {
+  ios: {
+    platform: "iOS",
     href: site.appStoreUrl,
     top: "appStore" as const,
     name: "App Store",
     icon: "M16.37 12.6c-.02-2.33 1.9-3.45 1.99-3.5-1.08-1.59-2.77-1.8-3.37-1.83-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.04-.8-1.56.02-3 .91-3.81 2.31-1.63 2.82-.42 6.99 1.17 9.28.78 1.12 1.7 2.38 2.91 2.33 1.17-.05 1.61-.75 3.02-.75 1.41 0 1.81.75 3.04.73 1.26-.02 2.05-1.14 2.82-2.27.89-1.3 1.25-2.56 1.27-2.62-.03-.01-2.44-.94-2.47-3.72ZM14.06 5.75c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.72 1.4-.6.69-1.12 1.79-.98 2.85 1.04.08 2.1-.53 2.74-1.31Z",
   },
-  {
+  android: {
+    platform: "Android",
     href: site.playStoreUrl,
     top: "googlePlay" as const,
     name: "Google Play",
     icon: "M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.7-9.7L3.6 2.3Zm10.8 10.8 2.6 2.6-11.6 6.6c-.4.2-.8.3-1.1.2l10.1-9.4Zm0-2.2L4.3 1.5c.3-.1.7 0 1.1.2L17 8.3l-2.6 2.6Zm3.8 4.1-2.9-2.9 2.9-2.9 3.3 1.9c.9.5.9 1.5 0 2l-3.3 1.9Z",
   },
-];
+};
+
+export function PlatformIcon({ os, className }: { os: keyof typeof stores; className: string }) {
+  return os === "android" ? (
+    <svg aria-hidden viewBox="0 0 32 24" className={className} fill="currentColor">
+      <path fillRule="evenodd" d="M1 21a15 15 0 0 1 30 0Z M7.5 15a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0 M21.5 15a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0" />
+      <path d="m9 9-4-7m18 7 4-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  ) : (
+    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d={stores.ios.icon} />
+    </svg>
+  );
+}
 
 /** App Store and Google Play download buttons. */
 export const StoreButtons = ({ className = "" }: { className?: string }) => {
   const label = t().ui.stores;
   return (
   <div className={`flex flex-wrap gap-3 ${className}`}>
-    {stores.map((s) => (
+    {Object.values(stores).map((s) => (
 
       <a
         key={s.name}

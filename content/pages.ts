@@ -27,6 +27,7 @@ export const site = {
   demoUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/acadoai/acadoa-demo",
   email: "info@acadoai.com",
   supportEmail: "support@acadoai.com",
+  // Keep the matching public/images/{android,ios}-qr.svg codes in sync with these links.
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.acadoai.acadoai_mobile",
   appStoreUrl: "https://apps.apple.com/us/app/acadoai/id6801887949",
   phone: "+92 313 1204236",
@@ -938,6 +939,10 @@ const ui = {
     ],
     cta: "Mobile app",
     imageAlt: "Actual AcadoAI mobile app sign-in screen",
+  },
+  mobileDownloads: {
+    title: "Download the AcadoAI app",
+    lead: "Scan the QR code for your phone or tap the Android or iOS icon to open the store.",
   },
   security: {
     eyebrow: "Security & privacy",

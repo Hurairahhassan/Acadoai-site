@@ -4,7 +4,7 @@ import { t } from "../content/request";
 
 const institutions = [
   { name: "Engineers & Doctors Inn", type: "coaching" as const, logo: "engineers-doctors-inn.png" },
-  { name: "Shoeby Grammar English School", type: "school" as const, logo: "shoeby-grammar-english-school.png" },
+  { name: "Allied School", type: "school" as const, logo: "allied-school.webp" },
   { name: "BM Grammar", type: "school" as const, logo: "bm-grammar-school.png" },
   { name: "Engineers & Doctors Inn School", type: "school" as const, logo: "engineers-doctors-inn.png" },
 ];

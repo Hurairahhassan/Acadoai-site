@@ -126,6 +126,10 @@ const es: Translation = {
       cta: "App móvil",
       imageAlt: "Pantalla real de inicio de sesión de la app de AcadoAI",
     },
+    mobileDownloads: {
+      title: "Descarga la aplicación de AcadoAI",
+      lead: "Escanea el código QR de tu teléfono o toca el icono de Android o iOS para abrir la tienda.",
+    },
     security: {
       eyebrow: "Seguridad y privacidad",
       title: "Tus datos.",

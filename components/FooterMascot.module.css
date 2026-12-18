@@ -1,0 +1,109 @@
+.robot {
+  height: 100%;
+  filter: drop-shadow(0 0 20px #498bff40);
+}
+
+.body {
+  height: 100%;
+}
+
+.head {
+  display: none;
+}
+
+/* Keep the original, unsplit artwork until visible and for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .active {
+    --cycle: 8s ease-in-out infinite;
+  }
+
+  .active .robot {
+    animation: greeting 850ms ease-out, drift var(--cycle);
+  }
+
+  /* The two layers meet at the neck, just below the helmet. */
+  .active .body {
+    clip-path: inset(41.2% 0 0);
+  }
+
+  .active .head {
+    display: block;
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 58.4%);
+    transform-origin: 50% 41.5%;
+    animation: tilt var(--cycle);
+  }
+
+  .expression {
+    animation: turn var(--cycle);
+  }
+
+  .pupil {
+    animation: glance var(--cycle);
+  }
+
+  .lids {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink var(--cycle);
+  }
+
+  .expression > g:last-of-type .lids {
+    animation-name: wink;
+  }
+
+  .twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sparkle var(--cycle);
+  }
+}
+
+@keyframes greeting {
+  0%, 57%, 100% { translate: 0; }
+  28% { translate: 0 -6%; animation-timing-function: ease-in; }
+  76% { translate: 0 -2%; animation-timing-function: ease-in; }
+}
+
+@keyframes drift {
+  0%, 12%, 55%, 100% { transform: translate(0, 0); }
+  24%, 29% { transform: translate(-10%, -2%); }
+  41%, 45% { transform: translate(5%, -3%); }
+  69%, 74% { transform: translate(-4%, -2%); }
+  86% { transform: translate(0, -1%); }
+}
+
+@keyframes tilt {
+  0%, 14%, 54%, 63%, 79%, 100% { rotate: 0deg; }
+  21%, 29% { rotate: -7deg; }
+  39%, 46% { rotate: 6deg; }
+  68%, 73% { rotate: -9deg; }
+}
+
+@keyframes turn {
+  0%, 14%, 51%, 100% { transform: translateX(0); }
+  20%, 30% { transform: translateX(-7px); }
+  37%, 46% { transform: translateX(7px); }
+}
+
+@keyframes glance {
+  0%, 12%, 49%, 100% { transform: translate(0, 0); }
+  15%, 31% { transform: translate(-10px, -4px); }
+  34%, 46% { transform: translate(10px, -2px); }
+}
+
+@keyframes blink {
+  0%, 8%, 11%, 50%, 53%, 91%, 94%, 100% { scale: 1 1; }
+  9.5%, 51.5%, 92.5% { scale: 1 0; }
+}
+
+@keyframes wink {
+  0%, 8%, 11%, 50%, 53%, 67%, 74%, 91%, 94%, 100% { scale: 1 1; }
+  9.5%, 51.5%, 69%, 72%, 92.5% { scale: 1 0; }
+}
+
+@keyframes sparkle {
+  0%, 67%, 75%, 100% { transform: scale(0) rotate(-30deg); }
+  70% { transform: scale(1) rotate(15deg); }
+}
